@@ -1,0 +1,16 @@
+<div class="mt-3">
+  <%= link_to "Hoje", 
+    todos_path(filter: :today), 
+    data: { turbo_frame: "todos" }, 
+    class:"cursor-pointer text-white bg-green-700 border-solid rounded-l-md p-4 hover:bg-green-500 transition"%>
+  <%= link_to "Incompletas", 
+    todos_path(filter: :uncompleted),
+    data: { turbo_frame: "todos" },
+    class:"cursor-pointer text-white bg-green-700 border-solid p-4 hover:bg-green-500 transition"
+  %>
+  <%= link_to "Atrasadas: #{@overdue_todos_count}",
+    todos_path(filter: :overdue),
+    data: { turbo_frame: "todos" },
+    class:"cursor-pointer text-white bg-green-700 border-solid rounded-r-md p-4 hover:bg-green-500 transition"
+  %>
+</div>

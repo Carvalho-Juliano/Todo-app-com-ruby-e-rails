@@ -1,0 +1,10 @@
+<% content_for :title, "New User"%>
+
+<div>
+  <h1 class="text-2xl mb-2">Novo usuário</h1>
+  
+  <div class="flex flex-col bg-white p-2 border-2 rounded-md">
+    <%= render "registrations/form", user: @user %>
+
+  </div>
+</div>

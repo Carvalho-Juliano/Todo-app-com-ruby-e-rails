@@ -1,0 +1,13 @@
+<p class="text-green-700 text-2xl"><%= notice %></p>
+
+<div class="container bg-white p-3 border-2 border-solid rounded-md shadow">
+  <div>
+    <%= render "todos/todo_detailed", todo: @todo %>
+  </div>
+
+  <div class="flex gap-3 mt-2">
+    <%= link_to "Tarefas", todos_path, class: "bg-green-500 text-white rounded-md p-2 border-2 border-green-700 hover:bg-green-700 transition hover:shadow-md" %>
+    <%= link_to "Atualizar", edit_todo_path(@todo), class: "bg-purple-500 text-white rounded-md p-2 border-2 border-purple-700 hover:bg-purple-700 transition hover:shadow-md" %>
+    <%= button_to "Deletar", @todo, method: :delete, data: { turbo_confirm:"Tem certeza que deseja excluir?" }, class:"cursor-pointer bg-red-500 text-white rounded-md p-2 border-2 border-red-700 hover:bg-red-700 transition hover:shadow-md" %>
+  </div>
+</div>

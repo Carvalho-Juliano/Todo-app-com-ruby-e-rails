@@ -1,0 +1,28 @@
+<div id="<%= dom_id todo %>" 
+  class="flex items-center gap-4 text-2xl border-2 border-gray-400 rounded-md shadow p-4 hover:bg-gray-200 hover:shadow-md transition hover:scale-105">
+
+  <div class="flex-1 min-w-0">
+    <p class="truncate">
+      <%= todo.title %>
+    </p>
+  </div>
+
+  <div class="flex-1">
+    🗓️ <%= date_formater(todo.date) %>
+  </div>
+
+  <div>
+    <span>Status:</span>
+    <%= status_completo(todo.status) %>
+  </div>
+
+  <%= link_to "Ver", todo_path(todo), class:"cursor-pointer bg-green-500 text-white rounded-md p-1 w-16 border-2 border-solid border-green-500 text-center hover:bg-green-700 transition hover:shadow-md"%>
+
+  <% if todo.status == true %> 
+    <%= button_to "Deletar", 
+        todo, 
+        method: :delete, 
+        data: { turbo_confirm:"Tem certeza que deseja excluir?" }, 
+        class:"cursor-pointer bg-red-500 text-white rounded-md p-1 border-2 border-red-700 hover:bg-red-700 transition hover:shadow-md" %>
+  <% end %>
+</div>

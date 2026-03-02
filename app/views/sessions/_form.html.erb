@@ -1,0 +1,38 @@
+<div class="w-full md:w-1/2">
+  <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+    <% if alert = flash[:alert] %>
+      <p class="py-2 px-3 bg-red-50 mb-5 text-red-500 font-medium rounded-lg inline-block" id="alert"><%= alert %></p>
+    <% end %>
+
+    <% if notice = flash[:notice] %>
+      <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice"><%= notice %></p>
+    <% end %>
+
+    <h2 class="font-bold text-4xl mb-2">Sign in</h2>
+    <%= form_with url: session_url, class: "contents space-y-4" do |form| %>
+      <div>
+        <%= form.label :email_address, "Email", class:"text-sm font-medium text-gray-700"%>:
+        <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address], class: "mt-1 w-md block shadow-sm rounded-md border px-3 py-2" %>
+      </div>
+
+      <div>
+        <%= form.label :password %>:
+        <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", class: "mt-1 w-md block shadow-sm rounded-md border px-3 py-2" %>
+      </div>
+
+      <div class="col-span-6 sm:flex sm:items-center sm:gap-4">
+        <div class="inline">
+          <%= form.submit "Logar", class: "mb-2 w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-green-600 hover:bg-green-500 text-white inline-block font-medium cursor-pointer" %>
+        </div>
+
+        <div>
+          <%= link_to "Registrar", sign_up_path, class: "mb-2 w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer"%>
+        </div>
+
+        <div class="mt-4 text-sm text-gray-500 sm:mt-0">
+          <%= link_to "Esqueceu a senha?", new_password_path, class: "text-gray-700 underline hover:no-underline" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
